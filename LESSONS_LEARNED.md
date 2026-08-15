@@ -96,6 +96,49 @@ Instances: build/orchestration on an agent host; WPS/WRF compiled via **Spack**
 | `inspect_dyn_hrrr.py`, `inspect_prs_group.py` | dynamical.org dataset inspection helpers. |
 | `plot_terrain_compare.py` | Compare HRRR vs. WRF 1 km terrain. |
 
+## v2 addendum: high-res NASADEM terrain + reading output from S3
+
+The v2 run swapped the default GMTED2010 (~900 m) terrain for **NASADEM (~30 m)** and
+turned on the 1 km nest. Two lessons stood out:
+
+- **Seamless mosaics come from a single regridding call.** A hand-rolled mosaic of raw
+  NASADEM/3DEP COGs produced tile-boundary seams and ±900 m block offsets (std 255 m vs
+  GMTED). Loading via **`odc.stac.load`** (Microsoft Planetary Computer STAC) mosaics
+  **and** regrids all tiles onto one aligned grid in a single call — seams gone, diff vs
+  GMTED dropped to std 4.6 m. Aggregate by **block-average** (`.coarsen().mean()`), never
+  point-sample, so grid-cell-mean elevation is preserved end to end (peaks survived:
+  d02 HGT_M max 1347 m; raw NASADEM resolved Mt. Marcy at 1604 m).
+- **`real.exe` reads terrain from `met_em`, not `geo_em`.** After rebuilding `geo_em`
+  with new terrain you **must re-run `metgrid`** before `real`, or WRF silently uses the
+  old terrain. metgrid here uses `fg_name='DYN','SOIL'` intermediates (not `FILE:`), so a
+  terrain-only re-run needs neither raw GRIB nor re-`ungrib`.
+
+### Reading wrfout directly from S3 (no download)
+
+The OpenClaw box has only ~3 GB free, and a full run is ~2.6 GB — too big to stage
+locally. wrfout is NetCDF4/HDF5, so open it **in place on S3** with `s3fs` + the
+`h5netcdf` xarray backend (`pip install s3fs h5py h5netcdf`):
+
+```python
+import s3fs, xarray as xr
+fs = s3fs.S3FileSystem(anon=False)
+with fs.open("esip-openclaw/champlain-wrf/v2_nasadem/1km/"
+             "wrfout_d02_2026-07-15_12:00:00", "rb") as f:
+    ds = xr.open_dataset(f, engine="h5netcdf")
+```
+
+HDF5 issues many small random range-reads, so the first open of a 156 MB nest frame over
+S3 takes ~1–2 min — slow, but **zero** local footprint. This is the preferred analysis
+pattern; use `stream_upload_wrfout.sh` (stream-and-delete) only for the box→S3 push.
+
+| File | Purpose |
+|---|---|
+| `build_nasadem_geog.py`, `query_nasadem.py` | NASADEM terrain via Planetary Computer + odc-stac. |
+| `highres_phase2.sh`, `highres_phase3.sh` | geogrid patch; metgrid→real→wrf (2 domains). |
+| `compare_terrain_3dep.py` | GMTED-vs-NASADEM terrain diagnostic. |
+| `plot_nasadem_fhr12.py`, `plot_wind_compare.py` | fhr12 plots (terrain; wind speed+vectors, S3-direct). |
+| `stream_upload_wrfout.sh` | Batched box→S3 stream-and-delete uploader. |
+
 ## The verdict
 
 The hybrid approach — **soil from GRIB byte-range + atmosphere from a cloud Zarr virtual

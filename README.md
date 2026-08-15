@@ -117,6 +117,7 @@ WRF `4.7.1`, built via **Spack** (MPICH) on an x86_64 EC2 box.
 | `highres_phase3.sh` | **v2:** re-run `metgrid` (new geo_em) → `real.exe` → `wrf.exe` (12 h, 2 domains), verify HGT propagation. |
 | `compare_terrain_3dep.py` | **v2:** GMTED-vs-new terrain stats + seam/ruggedness diagnostic plot. |
 | `plot_nasadem_fhr12.py` | **v2:** fhr12 3 km vs 1 km NASADEM-nest 10 m wind + terrain plot. |
+| `plot_wind_compare.py` | **v2:** fhr12 3 km vs 1 km side-by-side — 10 m wind **speed (color) + vectors (quiver)**. Reads wrfout **directly from S3** via `s3fs` + `h5netcdf`/xarray (no local download). |
 | `stream_upload_wrfout.sh` | **v2:** stream wrfout box→S3 in batches (stream-and-delete for a cramped local disk). |
 | `LESSONS_LEARNED.md` | Full writeup: pipeline, bugs+fixes, operational lessons. |
 
@@ -128,3 +129,62 @@ stream-and-delete disk discipline).
 
 Geometry files (`geo_em.d01.nc`, `geo_em.d02.nc`) are produced by WPS `geogrid` and are
 not committed here (regenerable). WRF/WPS are built with Spack (`wrf@4.7.1`).
+
+### End-to-end recipe (v2, 1 km NASADEM nest)
+
+On an x86_64 EC2 box with WRF/WPS `4.7.1` (Spack, MPICH) and a Python env with
+`odc-stac pystac-client planetary-computer rioxarray xarray netCDF4`:
+
+```bash
+# 1. Build the high-res terrain geogrid dataset from NASADEM (seamless, block-averaged)
+#    -> writes ~/geog/WPS_GEOG/topo_nasadem_90m/{<tile>,index}
+python build_nasadem_geog.py            # see query_nasadem.py to list STAC items first
+
+# 2. Point geogrid at it, run geogrid, verify d02 terrain (expect HGT_M max ~1347 m)
+bash highres_phase2.sh                  # patches GEOGRID.TBL topo + geog_data_res='nasadem_90m'
+
+# 3. IMPORTANT: real.exe reads terrain from met_em, NOT geo_em. Re-run metgrid with the
+#    new geo_em, then real -> wrf (12 h, max_dom=2). Verifies HGT propagates geo_em ->
+#    met_em -> wrfinput (all should read max ~1347 m).
+bash highres_phase3.sh                  # metgrid -> real.exe -> mpirun -np 8 ./wrf.exe
+```
+
+Key namelist settings for the 1 km run: `max_dom = 2`, `e_we = 160,232`,
+`e_sn = 190,289`, `parent_grid_ratio = 1,3`, `run_hours = 12`.
+metgrid uses `fg_name = 'DYN','SOIL'` intermediates (13 each) — **not** `FILE:` — so the
+raw HRRR GRIB is **not** needed for a terrain-only re-run.
+
+### Uploading output to S3
+
+The **local OpenClaw box has ~3 GB free**; a full 12 h × 2-domain run is ~2.6 GB, so do
+**not** stage it all locally. Two working patterns:
+
+```bash
+# a) push results straight off the compute box, stream-and-delete one frame at a time
+bash stream_upload_wrfout.sh            # scp one wrfout -> aws s3 cp -> rm -> repeat
+```
+
+Output layout on S3:
+
+```
+s3://esip-openclaw/champlain-wrf/v2_nasadem/wrfout_d01_2026-07-15_HH:00:00       # 3 km, HH=00..12
+s3://esip-openclaw/champlain-wrf/v2_nasadem/1km/wrfout_d02_2026-07-15_HH:00:00   # 1 km, HH=00..12
+```
+
+### Reading / plotting output directly from S3 (no download)
+
+wrfout is NetCDF4/HDF5, so it can be opened **in place on S3** with `s3fs` + the
+`h5netcdf` xarray backend — the reproducible way to analyze results without ever
+filling the local disk (see `plot_wind_compare.py`):
+
+```python
+import s3fs, xarray as xr
+fs = s3fs.S3FileSystem(anon=False)
+with fs.open("esip-openclaw/champlain-wrf/v2_nasadem/1km/"
+             "wrfout_d02_2026-07-15_12:00:00", "rb") as f:
+    ds = xr.open_dataset(f, engine="h5netcdf")   # needs: pip install s3fs h5py h5netcdf
+    spd = (ds.U10**2 + ds.V10**2)**0.5
+```
+
+HDF5 does many small random range-reads, so a first open over S3 takes ~1–2 min per
+156 MB nest frame — slow but zero local footprint.
