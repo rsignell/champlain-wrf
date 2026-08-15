@@ -1,0 +1,566 @@
+2026-08-13 18:00:43.784 ---  *** Starting program geogrid.exe ***
+2026-08-13 18:00:43.793 --- Using the following namelist variables:
+2026-08-13 18:00:43.793 --- &SHARE
+2026-08-13 18:00:43.793 ---   WRF_CORE         = ARW
+2026-08-13 18:00:43.793 ---   MAX_DOM          = 2
+2026-08-13 18:00:43.793 ---   START_YEAR       = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   START_MONTH      = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   START_DAY        = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   START_HOUR       = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   START_MINUTE     = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   START_SECOND     = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   END_YEAR         = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   END_MONTH        = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   END_DAY          = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   END_HOUR         = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   END_MINUTE       = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   END_SECOND       = 0
+2026-08-13 18:00:43.793 ---                    = 0
+2026-08-13 18:00:43.793 ---   START_DATE       = 2026-07-15_00:00:00
+2026-08-13 18:00:43.793 ---                    = 2026-07-15_00:00:00
+2026-08-13 18:00:43.793 ---   END_DATE         = 2026-07-17_00:00:00
+2026-08-13 18:00:43.793 ---                    = 2026-07-17_00:00:00
+2026-08-13 18:00:43.793 ---   INTERVAL_SECONDS = 3600
+2026-08-13 18:00:43.793 ---   IO_FORM_GEOGRID  = 2
+2026-08-13 18:00:43.793 ---   OPT_OUTPUT_FROM_GEOGRID_PATH = ./
+2026-08-13 18:00:43.793 ---   SUBGRID_RATIO_X  = 1
+2026-08-13 18:00:43.793 ---                    = 1
+2026-08-13 18:00:43.793 ---   SUBGRID_RATIO_Y  = 1
+2026-08-13 18:00:43.793 ---                    = 1
+2026-08-13 18:00:43.793 ---   DEBUG_LEVEL      = 0
+2026-08-13 18:00:43.793 ---   ACTIVE_GRID      = .TRUE.
+2026-08-13 18:00:43.793 ---                    = .TRUE.
+2026-08-13 18:00:43.793 ---   NOCOLONS         = .FALSE.
+2026-08-13 18:00:43.793 --- /
+2026-08-13 18:00:43.793 --- &GEOGRID
+2026-08-13 18:00:43.793 ---   PARENT_ID         = 1
+2026-08-13 18:00:43.793 ---                     = 1
+2026-08-13 18:00:43.793 ---   PARENT_GRID_RATIO = 1
+2026-08-13 18:00:43.793 ---                     = 3
+2026-08-13 18:00:43.793 ---   I_PARENT_START    = 1
+2026-08-13 18:00:43.793 ---                     = 40
+2026-08-13 18:00:43.793 ---   J_PARENT_START    = 1
+2026-08-13 18:00:43.793 ---                     = 35
+2026-08-13 18:00:43.793 ---   S_WE              = 1
+2026-08-13 18:00:43.793 ---                     = 1
+2026-08-13 18:00:43.793 ---   E_WE              = 160
+2026-08-13 18:00:43.793 ---                     = 232
+2026-08-13 18:00:43.793 ---   S_SN              = 1
+2026-08-13 18:00:43.793 ---                     = 1
+2026-08-13 18:00:43.793 ---   E_SN              = 190
+2026-08-13 18:00:43.793 ---                     = 289
+2026-08-13 18:00:43.793 ---   GEOG_DATA_RES     = default
+2026-08-13 18:00:43.793 ---                     = default
+2026-08-13 18:00:43.793 ---   DX                = 3000.000000
+2026-08-13 18:00:43.793 ---   DY                = 3000.000000
+2026-08-13 18:00:43.793 ---   MAP_PROJ          = lambert
+2026-08-13 18:00:43.793 ---   POLE_LAT          = 90.000000
+2026-08-13 18:00:43.793 ---   POLE_LON          = 0.000000
+2026-08-13 18:00:43.793 ---   REF_LAT           = 44.200001
+2026-08-13 18:00:43.793 ---   REF_LON           = -73.400002
+2026-08-13 18:00:43.793 ---   REF_X             = 100000002004087734272.000000
+2026-08-13 18:00:43.793 ---   REF_Y             = 100000002004087734272.000000
+2026-08-13 18:00:43.793 ---   TRUELAT1          = 33.000000
+2026-08-13 18:00:43.793 ---   TRUELAT2          = 45.000000
+2026-08-13 18:00:43.793 ---   STAND_LON         = -73.400002
+2026-08-13 18:00:43.793 ---   GEOG_DATA_PATH    = /home/ubuntu/geog/WPS_GEOG
+2026-08-13 18:00:43.793 ---   OPT_GEOGRID_TBL_PATH = geogrid/
+2026-08-13 18:00:43.793 --- /
+2026-08-13 18:00:43.825 --- Processing domain 1 of 2
+2026-08-13 18:00:43.825 --- INFORM: Using default interpolator sequence for HGT_M.
+2026-08-13 18:00:43.825 --- INFORM: Using default data source for HGT_M.
+2026-08-13 18:00:43.829 --- INFORM: Using default interpolator sequence for LANDUSEF.
+2026-08-13 18:00:43.829 --- INFORM: Using default data source for LANDUSEF.
+2026-08-13 18:00:43.829 --- INFORM: Using default interpolator sequence for SOILTEMP.
+2026-08-13 18:00:43.829 --- INFORM: Using default data source for SOILTEMP.
+2026-08-13 18:00:43.829 --- INFORM: Using default interpolator sequence for SOILCTOP.
+2026-08-13 18:00:43.829 --- INFORM: Using default data source for SOILCTOP.
+2026-08-13 18:00:43.833 --- INFORM: Using default interpolator sequence for SOILCBOT.
+2026-08-13 18:00:43.833 --- INFORM: Using default data source for SOILCBOT.
+2026-08-13 18:00:43.833 --- INFORM: Using default interpolator sequence for ALBEDO12M.
+2026-08-13 18:00:43.833 --- INFORM: Using default data source for ALBEDO12M.
+2026-08-13 18:00:43.833 --- INFORM: Using default interpolator sequence for GREENFRAC.
+2026-08-13 18:00:43.833 --- INFORM: Using default data source for GREENFRAC.
+2026-08-13 18:00:43.833 --- INFORM: Using default interpolator sequence for LAI12M.
+2026-08-13 18:00:43.833 --- INFORM: Using default data source for LAI12M.
+2026-08-13 18:00:43.837 --- INFORM: Using default interpolator sequence for SNOALB.
+2026-08-13 18:00:43.837 --- INFORM: Using default data source for SNOALB.
+2026-08-13 18:00:43.837 --- INFORM: Using default interpolator sequence for CON.
+2026-08-13 18:00:43.837 --- INFORM: Using default data source for CON.
+2026-08-13 18:00:43.837 --- INFORM: Using default interpolator sequence for VAR.
+2026-08-13 18:00:43.837 --- INFORM: Using default data source for VAR.
+2026-08-13 18:00:43.838 --- INFORM: Using default interpolator sequence for OA1.
+2026-08-13 18:00:43.838 --- INFORM: Using default data source for OA1.
+2026-08-13 18:00:43.838 --- INFORM: Using default interpolator sequence for OA2.
+2026-08-13 18:00:43.838 --- INFORM: Using default data source for OA2.
+2026-08-13 18:00:43.838 --- INFORM: Using default interpolator sequence for OA3.
+2026-08-13 18:00:43.838 --- INFORM: Using default data source for OA3.
+2026-08-13 18:00:43.838 --- INFORM: Using default interpolator sequence for OA4.
+2026-08-13 18:00:43.838 --- INFORM: Using default data source for OA4.
+2026-08-13 18:00:43.838 --- INFORM: Using default interpolator sequence for OL1.
+2026-08-13 18:00:43.838 --- INFORM: Using default data source for OL1.
+2026-08-13 18:00:43.838 --- INFORM: Using default interpolator sequence for OL2.
+2026-08-13 18:00:43.838 --- INFORM: Using default data source for OL2.
+2026-08-13 18:00:43.838 --- INFORM: Using default interpolator sequence for OL3.
+2026-08-13 18:00:43.838 --- INFORM: Using default data source for OL3.
+2026-08-13 18:00:43.838 --- INFORM: Using default interpolator sequence for OL4.
+2026-08-13 18:00:43.838 --- INFORM: Using default data source for OL4.
+2026-08-13 18:00:43.838 --- INFORM: Using default interpolator sequence for VAR_SSO.
+2026-08-13 18:00:43.838 --- INFORM: Using default data source for VAR_SSO.
+2026-08-13 18:00:43.841 --- INFORM: Using default interpolator sequence for LAKE_DEPTH.
+2026-08-13 18:00:43.841 --- INFORM: Using default data source for LAKE_DEPTH.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/lake_depth/index for field LAKE_DEPTH
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for URB_PARAM.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for URB_PARAM.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/NUDAPT44_1km/index for field URB_PARAM
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for FRC_URB2D.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for FRC_URB2D.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/urbfrac_nlcd2011/index for field FRC_URB2D
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for IMPERV.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for IMPERV.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/nlcd2011_imp_ll_9s/index for field IMPERV
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for CANFRA.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for CANFRA.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/nlcd2011_can_ll_9s/index for field CANFRA
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for EROD.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for EROD.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/erod/index for field EROD
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for CLAYFRAC.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for CLAYFRAC.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/clayfrac_5m/index for field CLAYFRAC
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for SANDFRAC.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for SANDFRAC.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/sandfrac_5m/index for field SANDFRAC
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for IRRIGATION.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for IRRIGATION.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/irrigation/fao/index for field IRRIGATION
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for CONLS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for CONLS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/conls/index for field CONLS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for VARLS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for VARLS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/varls/index for field VARLS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for OA1LS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for OA1LS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa1ls/index for field OA1LS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for OA2LS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for OA2LS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa2ls/index for field OA2LS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for OA3LS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for OA3LS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa3ls/index for field OA3LS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for OA4LS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for OA4LS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa4ls/index for field OA4LS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for OL1LS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for OL1LS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol1ls/index for field OL1LS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for OL2LS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for OL2LS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol2ls/index for field OL2LS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for OL3LS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for OL3LS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol3ls/index for field OL3LS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for OL4LS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for OL4LS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol4ls/index for field OL4LS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for CONSS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for CONSS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/conss/index for field CONSS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for VARSS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for VARSS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/varss/index for field VARSS
+2026-08-13 18:00:43.842 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.842 --- INFORM: Using default interpolator sequence for OA1SS.
+2026-08-13 18:00:43.842 --- INFORM: Using default data source for OA1SS.
+2026-08-13 18:00:43.842 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa1ss/index for field OA1SS
+2026-08-13 18:00:43.843 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.843 --- INFORM: Using default interpolator sequence for OA2SS.
+2026-08-13 18:00:43.843 --- INFORM: Using default data source for OA2SS.
+2026-08-13 18:00:43.843 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa2ss/index for field OA2SS
+2026-08-13 18:00:43.843 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.843 --- INFORM: Using default interpolator sequence for OA3SS.
+2026-08-13 18:00:43.843 --- INFORM: Using default data source for OA3SS.
+2026-08-13 18:00:43.843 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa3ss/index for field OA3SS
+2026-08-13 18:00:43.843 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.843 --- INFORM: Using default interpolator sequence for OA4SS.
+2026-08-13 18:00:43.843 --- INFORM: Using default data source for OA4SS.
+2026-08-13 18:00:43.843 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa4ss/index for field OA4SS
+2026-08-13 18:00:43.843 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.843 --- INFORM: Using default interpolator sequence for OL1SS.
+2026-08-13 18:00:43.843 --- INFORM: Using default data source for OL1SS.
+2026-08-13 18:00:43.843 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol1ss/index for field OL1SS
+2026-08-13 18:00:43.843 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.843 --- INFORM: Using default interpolator sequence for OL2SS.
+2026-08-13 18:00:43.843 --- INFORM: Using default data source for OL2SS.
+2026-08-13 18:00:43.843 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol2ss/index for field OL2SS
+2026-08-13 18:00:43.843 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.843 --- INFORM: Using default interpolator sequence for OL3SS.
+2026-08-13 18:00:43.843 --- INFORM: Using default data source for OL3SS.
+2026-08-13 18:00:43.843 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol3ss/index for field OL3SS
+2026-08-13 18:00:43.843 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.843 --- INFORM: Using default interpolator sequence for OL4SS.
+2026-08-13 18:00:43.843 --- INFORM: Using default data source for OL4SS.
+2026-08-13 18:00:43.843 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol4ss/index for field OL4SS
+2026-08-13 18:00:43.843 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.843 --- INFORM: Using default interpolator sequence for BATHYMETRY.
+2026-08-13 18:00:43.843 --- INFORM: Using default data source for BATHYMETRY.
+2026-08-13 18:00:43.843 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/topobath_30s/index for field BATHYMETRY
+2026-08-13 18:00:43.843 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:43.843 --- INFORM: For MH_URB2D, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:43.843 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of MH_URB2D in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:43.843 --- INFORM: This entry in GEOGRID.TBL of MH_URB2D is optional and will not be processed.  However, there may be other entries for MH_URB2D in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:43.843 --- INFORM: For ZD_URB2D, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:43.843 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of ZD_URB2D in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:43.843 --- INFORM: This entry in GEOGRID.TBL of ZD_URB2D is optional and will not be processed.  However, there may be other entries for ZD_URB2D in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:43.843 --- INFORM: For Z0_URB2D, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:43.843 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of Z0_URB2D in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:43.843 --- INFORM: This entry in GEOGRID.TBL of Z0_URB2D is optional and will not be processed.  However, there may be other entries for Z0_URB2D in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:43.843 --- INFORM: For BUILD_AREA_FRACTION, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:43.843 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of BUILD_AREA_FRACTION in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:43.843 --- INFORM: This entry in GEOGRID.TBL of BUILD_AREA_FRACTION is optional and will not be processed.  However, there may be other entries for BUILD_AREA_FRACTION in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:43.843 --- INFORM: For LF_URB2D_S, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:43.843 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of LF_URB2D_S in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:43.843 --- INFORM: This entry in GEOGRID.TBL of LF_URB2D_S is optional and will not be processed.  However, there may be other entries for LF_URB2D_S in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:43.843 --- INFORM: For AHE, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:43.843 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of AHE in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:43.843 --- INFORM: This entry in GEOGRID.TBL of AHE is optional and will not be processed.  However, there may be other entries for AHE in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:43.843 --- INFORM: For AHE, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:43.843 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of AHE in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:43.843 --- INFORM: This entry in GEOGRID.TBL of AHE is optional and will not be processed.  However, there may be other entries for AHE in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:44.278 --- Processing field 1 of 23 (LANDUSEF)
+2026-08-13 18:00:44.413 --- Processing field 2 of 23 (LU_INDEX)
+2026-08-13 18:00:44.417 --- Processing field 3 of 23 (HGT_M)
+2026-08-13 18:00:44.485 --- Processing field 4 of 23 (SOILTEMP)
+2026-08-13 18:00:44.493 --- Processing field 5 of 23 (SOILCTOP)
+2026-08-13 18:00:44.631 --- Processing field 6 of 23 (SCT_DOM)
+2026-08-13 18:00:44.633 --- Processing field 7 of 23 (SOILCBOT)
+2026-08-13 18:00:44.771 --- Processing field 8 of 23 (SCB_DOM)
+2026-08-13 18:00:44.774 --- Processing field 9 of 23 (ALBEDO12M)
+2026-08-13 18:00:44.908 --- Processing field 10 of 23 (GREENFRAC)
+2026-08-13 18:00:45.112 --- Processing field 11 of 23 (LAI12M)
+2026-08-13 18:00:45.219 --- Processing field 12 of 23 (SNOALB)
+2026-08-13 18:00:45.230 --- Processing field 13 of 23 (CON)
+2026-08-13 18:00:45.241 --- Processing field 14 of 23 (VAR)
+2026-08-13 18:00:45.252 --- Processing field 15 of 23 (OA1)
+2026-08-13 18:00:45.264 --- Processing field 16 of 23 (OA2)
+2026-08-13 18:00:45.276 --- Processing field 17 of 23 (OA3)
+2026-08-13 18:00:45.288 --- Processing field 18 of 23 (OA4)
+2026-08-13 18:00:45.301 --- Processing field 19 of 23 (OL1)
+2026-08-13 18:00:45.312 --- Processing field 20 of 23 (OL2)
+2026-08-13 18:00:45.322 --- Processing field 21 of 23 (OL3)
+2026-08-13 18:00:45.332 --- Processing field 22 of 23 (OL4)
+2026-08-13 18:00:45.343 --- Processing field 23 of 23 (VAR_SSO)
+2026-08-13 18:00:45.378 --- Optional fields not processed by geogrid:
+2026-08-13 18:00:45.378 ---     LAKE_DEPTH (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/lake_depth/')
+2026-08-13 18:00:45.378 ---     URB_PARAM (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/NUDAPT44_1km/')
+2026-08-13 18:00:45.378 ---     FRC_URB2D (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/urbfrac_nlcd2011/')
+2026-08-13 18:00:45.378 ---     IMPERV (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/nlcd2011_imp_ll_9s/')
+2026-08-13 18:00:45.378 ---     CANFRA (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/nlcd2011_can_ll_9s/')
+2026-08-13 18:00:45.378 ---     EROD (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/erod/')
+2026-08-13 18:00:45.378 ---     CLAYFRAC (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/clayfrac_5m/')
+2026-08-13 18:00:45.378 ---     SANDFRAC (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/sandfrac_5m/')
+2026-08-13 18:00:45.378 ---     IRRIGATION (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/irrigation/fao/')
+2026-08-13 18:00:45.378 ---     CONLS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/conls/')
+2026-08-13 18:00:45.378 ---     VARLS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/varls/')
+2026-08-13 18:00:45.378 ---     OA1LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa1ls/')
+2026-08-13 18:00:45.378 ---     OA2LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa2ls/')
+2026-08-13 18:00:45.378 ---     OA3LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa3ls/')
+2026-08-13 18:00:45.378 ---     OA4LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa4ls/')
+2026-08-13 18:00:45.378 ---     OL1LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol1ls/')
+2026-08-13 18:00:45.378 ---     OL2LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol2ls/')
+2026-08-13 18:00:45.378 ---     OL3LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol3ls/')
+2026-08-13 18:00:45.378 ---     OL4LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol4ls/')
+2026-08-13 18:00:45.378 ---     CONSS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/conss/')
+2026-08-13 18:00:45.378 ---     VARSS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/varss/')
+2026-08-13 18:00:45.378 ---     OA1SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa1ss/')
+2026-08-13 18:00:45.378 ---     OA2SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa2ss/')
+2026-08-13 18:00:45.378 ---     OA3SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa3ss/')
+2026-08-13 18:00:45.378 ---     OA4SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa4ss/')
+2026-08-13 18:00:45.378 ---     OL1SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol1ss/')
+2026-08-13 18:00:45.378 ---     OL2SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol2ss/')
+2026-08-13 18:00:45.378 ---     OL3SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol3ss/')
+2026-08-13 18:00:45.378 ---     OL4SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol4ss/')
+2026-08-13 18:00:45.378 ---     BATHYMETRY (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/topobath_30s/')
+2026-08-13 18:00:45.378 ---     MH_URB2D (priority=1, resolution='', path='')
+2026-08-13 18:00:45.378 ---     ZD_URB2D (priority=1, resolution='', path='')
+2026-08-13 18:00:45.378 ---     Z0_URB2D (priority=1, resolution='', path='')
+2026-08-13 18:00:45.378 ---     BUILD_AREA_FRACTION (priority=1, resolution='', path='')
+2026-08-13 18:00:45.378 ---     LF_URB2D_S (priority=1, resolution='', path='')
+2026-08-13 18:00:45.378 ---     AHE (priority=1, resolution='', path='')
+2026-08-13 18:00:45.378 ---     AHE (priority=2, resolution='', path='')
+2026-08-13 18:00:45.378 --- Processing domain 2 of 2
+2026-08-13 18:00:45.378 --- INFORM: Using default interpolator sequence for HGT_M.
+2026-08-13 18:00:45.378 --- INFORM: Using default data source for HGT_M.
+2026-08-13 18:00:45.378 --- INFORM: Using default interpolator sequence for LANDUSEF.
+2026-08-13 18:00:45.378 --- INFORM: Using default data source for LANDUSEF.
+2026-08-13 18:00:45.378 --- INFORM: Using default interpolator sequence for SOILTEMP.
+2026-08-13 18:00:45.378 --- INFORM: Using default data source for SOILTEMP.
+2026-08-13 18:00:45.378 --- INFORM: Using default interpolator sequence for SOILCTOP.
+2026-08-13 18:00:45.378 --- INFORM: Using default data source for SOILCTOP.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for SOILCBOT.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for SOILCBOT.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for ALBEDO12M.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for ALBEDO12M.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for GREENFRAC.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for GREENFRAC.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for LAI12M.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for LAI12M.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for SNOALB.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for SNOALB.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for CON.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for CON.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for VAR.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for VAR.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for OA1.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for OA1.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for OA2.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for OA2.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for OA3.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for OA3.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for OA4.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for OA4.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for OL1.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for OL1.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for OL2.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for OL2.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for OL3.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for OL3.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for OL4.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for OL4.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for VAR_SSO.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for VAR_SSO.
+2026-08-13 18:00:45.379 --- INFORM: Using default interpolator sequence for LAKE_DEPTH.
+2026-08-13 18:00:45.379 --- INFORM: Using default data source for LAKE_DEPTH.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/lake_depth/index for field LAKE_DEPTH
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for URB_PARAM.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for URB_PARAM.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/NUDAPT44_1km/index for field URB_PARAM
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for FRC_URB2D.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for FRC_URB2D.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/urbfrac_nlcd2011/index for field FRC_URB2D
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for IMPERV.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for IMPERV.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/nlcd2011_imp_ll_9s/index for field IMPERV
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for CANFRA.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for CANFRA.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/nlcd2011_can_ll_9s/index for field CANFRA
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for EROD.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for EROD.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/erod/index for field EROD
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for CLAYFRAC.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for CLAYFRAC.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/clayfrac_5m/index for field CLAYFRAC
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for SANDFRAC.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for SANDFRAC.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/sandfrac_5m/index for field SANDFRAC
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for IRRIGATION.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for IRRIGATION.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/irrigation/fao/index for field IRRIGATION
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for CONLS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for CONLS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/conls/index for field CONLS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for VARLS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for VARLS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/varls/index for field VARLS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OA1LS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OA1LS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa1ls/index for field OA1LS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OA2LS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OA2LS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa2ls/index for field OA2LS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OA3LS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OA3LS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa3ls/index for field OA3LS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OA4LS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OA4LS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa4ls/index for field OA4LS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OL1LS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OL1LS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol1ls/index for field OL1LS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OL2LS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OL2LS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol2ls/index for field OL2LS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OL3LS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OL3LS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol3ls/index for field OL3LS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OL4LS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OL4LS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol4ls/index for field OL4LS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for CONSS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for CONSS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/conss/index for field CONSS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for VARSS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for VARSS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/varss/index for field VARSS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OA1SS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OA1SS.
+2026-08-13 18:00:45.380 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa1ss/index for field OA1SS
+2026-08-13 18:00:45.380 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.380 --- INFORM: Using default interpolator sequence for OA2SS.
+2026-08-13 18:00:45.380 --- INFORM: Using default data source for OA2SS.
+2026-08-13 18:00:45.381 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa2ss/index for field OA2SS
+2026-08-13 18:00:45.381 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.381 --- INFORM: Using default interpolator sequence for OA3SS.
+2026-08-13 18:00:45.381 --- INFORM: Using default data source for OA3SS.
+2026-08-13 18:00:45.381 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa3ss/index for field OA3SS
+2026-08-13 18:00:45.381 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.381 --- INFORM: Using default interpolator sequence for OA4SS.
+2026-08-13 18:00:45.381 --- INFORM: Using default data source for OA4SS.
+2026-08-13 18:00:45.381 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa4ss/index for field OA4SS
+2026-08-13 18:00:45.381 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.381 --- INFORM: Using default interpolator sequence for OL1SS.
+2026-08-13 18:00:45.381 --- INFORM: Using default data source for OL1SS.
+2026-08-13 18:00:45.381 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol1ss/index for field OL1SS
+2026-08-13 18:00:45.381 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.381 --- INFORM: Using default interpolator sequence for OL2SS.
+2026-08-13 18:00:45.381 --- INFORM: Using default data source for OL2SS.
+2026-08-13 18:00:45.381 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol2ss/index for field OL2SS
+2026-08-13 18:00:45.381 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.381 --- INFORM: Using default interpolator sequence for OL3SS.
+2026-08-13 18:00:45.381 --- INFORM: Using default data source for OL3SS.
+2026-08-13 18:00:45.381 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol3ss/index for field OL3SS
+2026-08-13 18:00:45.381 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.381 --- INFORM: Using default interpolator sequence for OL4SS.
+2026-08-13 18:00:45.381 --- INFORM: Using default data source for OL4SS.
+2026-08-13 18:00:45.381 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol4ss/index for field OL4SS
+2026-08-13 18:00:45.381 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.381 --- INFORM: Using default interpolator sequence for BATHYMETRY.
+2026-08-13 18:00:45.381 --- INFORM: Using default data source for BATHYMETRY.
+2026-08-13 18:00:45.381 --- INFORM: Could not read 'index' file /home/ubuntu/geog/WPS_GEOG/topobath_30s/index for field BATHYMETRY
+2026-08-13 18:00:45.381 --- INFORM: This field is optional and will not be processed.
+2026-08-13 18:00:45.381 --- INFORM: For MH_URB2D, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:45.381 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of MH_URB2D in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:45.381 --- INFORM: This entry in GEOGRID.TBL of MH_URB2D is optional and will not be processed.  However, there may be other entries for MH_URB2D in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:45.381 --- INFORM: For ZD_URB2D, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:45.381 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of ZD_URB2D in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:45.381 --- INFORM: This entry in GEOGRID.TBL of ZD_URB2D is optional and will not be processed.  However, there may be other entries for ZD_URB2D in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:45.381 --- INFORM: For Z0_URB2D, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:45.381 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of Z0_URB2D in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:45.381 --- INFORM: This entry in GEOGRID.TBL of Z0_URB2D is optional and will not be processed.  However, there may be other entries for Z0_URB2D in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:45.381 --- INFORM: For BUILD_AREA_FRACTION, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:45.381 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of BUILD_AREA_FRACTION in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:45.381 --- INFORM: This entry in GEOGRID.TBL of BUILD_AREA_FRACTION is optional and will not be processed.  However, there may be other entries for BUILD_AREA_FRACTION in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:45.381 --- INFORM: For LF_URB2D_S, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:45.381 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of LF_URB2D_S in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:45.381 --- INFORM: This entry in GEOGRID.TBL of LF_URB2D_S is optional and will not be processed.  However, there may be other entries for LF_URB2D_S in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:45.381 --- INFORM: For AHE, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:45.381 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of AHE in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:45.381 --- INFORM: This entry in GEOGRID.TBL of AHE is optional and will not be processed.  However, there may be other entries for AHE in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:45.381 --- INFORM: For AHE, couldn't find interpolator sequence for resolution default.
+2026-08-13 18:00:45.381 --- INFORM: Could not find interpolator sequence for requested resolution for this entry of AHE in GEOGRID.TBL and no default interpolator was specified.
+2026-08-13 18:00:45.381 --- INFORM: This entry in GEOGRID.TBL of AHE is optional and will not be processed.  However, there may be other entries for AHE in GEOGRID.TBL and thus this field may yet be processed.
+2026-08-13 18:00:45.477 --- Processing field 1 of 23 (LANDUSEF)
+2026-08-13 18:00:45.611 --- Processing field 2 of 23 (LU_INDEX)
+2026-08-13 18:00:45.622 --- Processing field 3 of 23 (HGT_M)
+2026-08-13 18:00:45.640 --- Processing field 4 of 23 (SOILTEMP)
+2026-08-13 18:00:45.658 --- Processing field 5 of 23 (SOILCTOP)
+2026-08-13 18:00:45.781 --- Processing field 6 of 23 (SCT_DOM)
+2026-08-13 18:00:45.787 --- Processing field 7 of 23 (SOILCBOT)
+2026-08-13 18:00:45.912 --- Processing field 8 of 23 (SCB_DOM)
+2026-08-13 18:00:45.919 --- Processing field 9 of 23 (ALBEDO12M)
+2026-08-13 18:00:46.112 --- Processing field 10 of 23 (GREENFRAC)
+2026-08-13 18:00:46.331 --- Processing field 11 of 23 (LAI12M)
+2026-08-13 18:00:46.438 --- Processing field 12 of 23 (SNOALB)
+2026-08-13 18:00:46.456 --- Processing field 13 of 23 (CON)
+2026-08-13 18:00:46.471 --- Processing field 14 of 23 (VAR)
+2026-08-13 18:00:46.488 --- Processing field 15 of 23 (OA1)
+2026-08-13 18:00:46.505 --- Processing field 16 of 23 (OA2)
+2026-08-13 18:00:46.522 --- Processing field 17 of 23 (OA3)
+2026-08-13 18:00:46.541 --- Processing field 18 of 23 (OA4)
+2026-08-13 18:00:46.559 --- Processing field 19 of 23 (OL1)
+2026-08-13 18:00:46.575 --- Processing field 20 of 23 (OL2)
+2026-08-13 18:00:46.590 --- Processing field 21 of 23 (OL3)
+2026-08-13 18:00:46.606 --- Processing field 22 of 23 (OL4)
+2026-08-13 18:00:46.622 --- Processing field 23 of 23 (VAR_SSO)
+2026-08-13 18:00:46.639 --- Optional fields not processed by geogrid:
+2026-08-13 18:00:46.639 ---     LAKE_DEPTH (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/lake_depth/')
+2026-08-13 18:00:46.639 ---     URB_PARAM (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/NUDAPT44_1km/')
+2026-08-13 18:00:46.639 ---     FRC_URB2D (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/urbfrac_nlcd2011/')
+2026-08-13 18:00:46.639 ---     IMPERV (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/nlcd2011_imp_ll_9s/')
+2026-08-13 18:00:46.639 ---     CANFRA (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/nlcd2011_can_ll_9s/')
+2026-08-13 18:00:46.639 ---     EROD (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/erod/')
+2026-08-13 18:00:46.639 ---     CLAYFRAC (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/clayfrac_5m/')
+2026-08-13 18:00:46.639 ---     SANDFRAC (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/sandfrac_5m/')
+2026-08-13 18:00:46.639 ---     IRRIGATION (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/irrigation/fao/')
+2026-08-13 18:00:46.639 ---     CONLS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/conls/')
+2026-08-13 18:00:46.639 ---     VARLS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/varls/')
+2026-08-13 18:00:46.639 ---     OA1LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa1ls/')
+2026-08-13 18:00:46.639 ---     OA2LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa2ls/')
+2026-08-13 18:00:46.639 ---     OA3LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa3ls/')
+2026-08-13 18:00:46.639 ---     OA4LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa4ls/')
+2026-08-13 18:00:46.639 ---     OL1LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol1ls/')
+2026-08-13 18:00:46.639 ---     OL2LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol2ls/')
+2026-08-13 18:00:46.639 ---     OL3LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol3ls/')
+2026-08-13 18:00:46.639 ---     OL4LS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol4ls/')
+2026-08-13 18:00:46.639 ---     CONSS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/conss/')
+2026-08-13 18:00:46.639 ---     VARSS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/varss/')
+2026-08-13 18:00:46.639 ---     OA1SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa1ss/')
+2026-08-13 18:00:46.639 ---     OA2SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa2ss/')
+2026-08-13 18:00:46.639 ---     OA3SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa3ss/')
+2026-08-13 18:00:46.639 ---     OA4SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/oa4ss/')
+2026-08-13 18:00:46.639 ---     OL1SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol1ss/')
+2026-08-13 18:00:46.639 ---     OL2SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol2ss/')
+2026-08-13 18:00:46.639 ---     OL3SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol3ss/')
+2026-08-13 18:00:46.639 ---     OL4SS (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/orogwd3_10m/ol4ss/')
+2026-08-13 18:00:46.639 ---     BATHYMETRY (priority=1, resolution='default', path='/home/ubuntu/geog/WPS_GEOG/topobath_30s/')
+2026-08-13 18:00:46.639 ---     MH_URB2D (priority=1, resolution='', path='')
+2026-08-13 18:00:46.639 ---     ZD_URB2D (priority=1, resolution='', path='')
+2026-08-13 18:00:46.639 ---     Z0_URB2D (priority=1, resolution='', path='')
+2026-08-13 18:00:46.639 ---     BUILD_AREA_FRACTION (priority=1, resolution='', path='')
+2026-08-13 18:00:46.639 ---     LF_URB2D_S (priority=1, resolution='', path='')
+2026-08-13 18:00:46.639 ---     AHE (priority=1, resolution='', path='')
+2026-08-13 18:00:46.639 ---     AHE (priority=2, resolution='', path='')
+2026-08-13 18:00:46.639 ---  *** Successful completion of program geogrid.exe ***
