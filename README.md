@@ -29,13 +29,56 @@ hourly `wrfout` frames, genuine lateral boundary conditions, zero CFL warnings.
 (0–8 m/s), terrain-following gradients over the Adirondacks and Green Mountains, no
 numerical artifacts.
 
-## Resolution note
+## v2 — 1 km nest with high-resolution NASADEM terrain ✅
 
-The **run we completed is 3 km** (parent domain `d01`). The namelist configures a 1 km
-nest (`d02`, `parent_grid_ratio = 3`) and `geo_em.d02.nc` exists, but the forecast was
-executed single-domain (`max_dom = 1`) to validate the full hybrid pipeline end-to-end.
-A true **1 km** forecast means `max_dom = 2` and re-running `real.exe` + `wrf.exe` with
-the nest active — a straightforward follow-up.
+The original run (above) was 3 km single-domain. **v2 activates the 1 km nest (`d02`,
+`max_dom = 2`) and replaces the default GMTED2010 (~900 m) terrain with high-resolution
+NASADEM (~30 m).**
+
+### Terrain source & method
+
+- **NASADEM** (void-filled SRTM, EGM96 geoid, 1 arc-sec ≈ 30 m) via the **Microsoft
+  Planetary Computer** STAC API, read with **`odc-stac`**.
+- Key insight: `odc.stac.load` mosaics **and** regrids all 20 source tiles onto **one
+  aligned grid in a single call** — eliminating the tile-boundary seams and per-tile
+  block offsets that plagued a hand-rolled mosaic of raw COGs.
+- **Block-averaging, not point-sampling:** the ~30 m field is block-mean-reduced
+  (`.coarsen(3).mean()`) to ~90 m, then geogrid's `average_gcell` block-averages that to
+  the 1 km nest cells. Grid-cell-mean elevation end to end — the physically correct
+  aggregation for a mesoscale model.
+- The WPS geogrid binary tile + `index` are written **by hand** (big-endian int16,
+  S→N/W→E) — no `convert_geotiff`/GDAL CLI.
+
+### Terrain verification (d02, 1 km nest)
+
+| Terrain source | max (m) | mean (m) | std (m) | vs GMTED |
+|---|---|---|---|---|
+| GMTED2010 900 m (default) | 1344 | 361.6 | 205.5 | — |
+| **NASADEM ~30 m (block-avg)** | **1347** | 360.2 | 205.8 | mean −1.4, **std 4.6** |
+
+The NASADEM nest matches GMTED's statistical envelope (Adirondack peaks preserved —
+raw NASADEM resolves Mt. Marcy at 1604 m) while adding fine drainage detail
+(ruggedness ×1.03). The tiny −1.4 m mean bias is EGM96 resampling, **not** a datum
+error. Crucially the field is **seamless** — no degree-line seams, no checkerboard
+offsets, no voids (verified vs the buggy hand-mosaic which had std 255 m / ±900 m spikes).
+
+![GMTED vs NASADEM d02 terrain](terrain_gmted_vs_nasadem.png)
+
+### v2 result
+
+✅ Clean 12-hour **2-domain** forecast (`wrf: SUCCESS COMPLETE WRF`), 13 hourly frames
+per domain, zero CFL warnings. `real.exe` was fed re-run **`metgrid`** output so the new
+terrain propagates through `met_em` (real reads terrain from `met_em`, **not** `geo_em`
+directly — a subtle but critical step).
+
+![fhr12 3km vs 1km NASADEM nest](champlain_wrf_nasadem_3km_vs_1km_fhr12.png)
+
+### v2 output data
+
+```
+s3://esip-openclaw/champlain-wrf/v2_nasadem/wrfout_d01_2026-07-15_HH:00:00       (3 km, HH=00..12)
+s3://esip-openclaw/champlain-wrf/v2_nasadem/1km/wrfout_d02_2026-07-15_HH:00:00   (1 km, HH=00..12)
+```
 
 ## Output data
 
@@ -68,7 +111,14 @@ WRF `4.7.1`, built via **Spack** (MPICH) on an x86_64 EC2 box.
 | `test_wps_roundtrip.py` | Round-trip test for the WPS intermediate writer. |
 | `inspect_dyn_hrrr.py`, `inspect_prs_group.py` | dynamical.org dataset inspection helpers. |
 | `plot_terrain_compare.py`, `plot_champlain.py` | Terrain comparison + forecast-frame plotting. |
-| `LESSONS_LEARNED.md` | Full writeup: pipeline, 6 bugs+fixes, operational lessons. |
+| `build_nasadem_geog.py` | **v2:** build a seamless WPS geogrid topo dataset from NASADEM via Planetary Computer + `odc-stac` (single-grid mosaic, block-average). |
+| `query_nasadem.py` | List NASADEM STAC items covering the domain bbox. |
+| `highres_phase2.sh` | **v2:** patch `GEOGRID.TBL` + `geog_data_res`, run `geogrid`, verify d02 terrain. |
+| `highres_phase3.sh` | **v2:** re-run `metgrid` (new geo_em) → `real.exe` → `wrf.exe` (12 h, 2 domains), verify HGT propagation. |
+| `compare_terrain_3dep.py` | **v2:** GMTED-vs-new terrain stats + seam/ruggedness diagnostic plot. |
+| `plot_nasadem_fhr12.py` | **v2:** fhr12 3 km vs 1 km NASADEM-nest 10 m wind + terrain plot. |
+| `stream_upload_wrfout.sh` | **v2:** stream wrfout box→S3 in batches (stream-and-delete for a cramped local disk). |
+| `LESSONS_LEARNED.md` | Full writeup: pipeline, bugs+fixes, operational lessons. |
 
 See **[LESSONS_LEARNED.md](LESSONS_LEARNED.md)** for the detailed bug/fix log (grid
 orientation, IPROJ=3, PSFC pass, soil-at-every-time for the LSM, mpirun launch, and
