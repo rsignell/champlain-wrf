@@ -146,3 +146,111 @@ dataset**, assembled directly into WPS intermediates without `ungrib` — produc
 physically sound WRF forecast. The 12 h Champlain run showed smooth, terrain-following
 2 m temperature (18–29 °C, a realistic warm July midday), coherent light W/NW 10 m winds
 (0–8 m/s), and no numerical artifacts.
+
+---
+
+## v3 addendum: the over-lake wind collapse — a debugging saga (SST fill-value bug)
+
+**Symptom.** Validated d02 (1 km) 10 m wind at the Colchester Reef lake station against
+obs for a strong-wind day (2026-07-21). Obs held a steady **12–16 m/s** southerly all
+afternoon; WRF produced **~2–6 m/s** — a brutal −6 to −7 m/s bias. HRRR at the same 3 km
+resolution nailed obs (bias ~−0.6 m/s). Both our d01 (3 km) and d02 (1 km) collapsed
+*together*, ruling out a nesting/downscale problem.
+
+**Root cause (found after four wrong turns): the ingested HRRR `SST` field is garbage
+over small inland lakes.** Champlain water cells ranged **−4.3 °C to 21.7 °C in July** —
+a fill/masked value bleeding in (~1,150 of 2,516 water cells were < 5 °C). At the station
+the lake read a too-cool ~16 °C against ~20.5 °C air → **T2 − TSK = +4.5 °C, a strong
+stable surface layer**. With `SST_UPDATE = 1` re-injecting that cool water every hour and
+`SF_LAKE_PHYSICS = 0` (no lake model to correct it), the over-lake surface layer stayed
+stably stratified, **decoupled from the 15 m/s flow aloft, and the 10 m wind died —
+locally, over water only.** The surrounding land blew 15 m/s the whole time.
+
+### The elimination chain (why the obvious suspects were all wrong)
+
+Every "obvious" fix turned out to already match HRRR or already have been tried. That
+pattern *was* the clue: if every setting already matches HRRR yet HRRR gets 12 m/s and we
+get 3, the difference isn't in the settings — it's in the **data** we feed a shared knob.
+
+- ❌ **Not the boundary data.** `real.exe` read `num_metgrid_levels = 40` (39 pressure +
+  1 surface) cleanly; `wrfbdy_d01` carried HRRR's 1000 hPa wind (11.8 m/s). No
+  vinterp/truncation/extrapolation warnings.
+- ❌ **Not a metgrid off-by-one.** 40 = 39 + 1, reconciled in both `cycle.log` and
+  `rsl.error.0000`.
+- ❌ **Not the PBL / surface-layer scheme.** MYJ (`bl_pbl=2`) *and* MYNN (`bl_pbl=5`,
+  matching HRRR) both collapsed the wind. Confirmed from physics attrs baked into old
+  `wrfout` NetCDF headers (`:BL_PBL_PHYSICS`, `:SF_SFCLAY_PHYSICS`).
+- ❌ **Not the vinterp knobs.** `FORCE_SFC_IN_VINTERP = 1`, `ZAP_CLOSE_LEVELS = 500`,
+  `LOWEST_LEV_FROM_SFC = .false.` — we already use HRRR's *exact* values (source:
+  `rapidrefresh.noaa.gov/hrrr/wrf.nl.txt`).
+- ✅ **The lake surface temperature.** Confirmed by reading `SST`/`TSK`/`T2`/`LAKE_DEPTH`
+  directly from `wrfinput_d02` at the station cell.
+
+### The diagnostic that cracked it
+
+Don't just sample the station cell — **compare it to the domain-max at every hour.** The
+station cell (and its 7×7 neighborhood) sat dead at 2–6 m/s while `spd10.max()` over the
+domain was 13–20 m/s *every hour*. A localized dead patch while the domain blows hard is
+**not** a physics-scheme problem (that would kill wind everywhere) — it points straight at
+the **surface at that location**. Reading `XLAND`/`LU_INDEX`/`HGT` showed the patch is
+water (XLAND=2, LU=17, 28 m elevation = lake surface), correctly located 0.6 km from the
+station. So: right place, water surface, dead wind → **lake surface state**, i.e. SST.
+
+### The fix (mechanism test) — SST override
+
+Override `SST`/`TSK` over all lake cells to a realistic July value and re-run:
+
+- **Target temperature anchor:** USGS 04294500 Lake Champlain at Burlington read
+  **22.7 °C at an 88 ft sensor** on 2026-07-21 → surface ~23–24 °C. Patched to **23.5 °C
+  (296.65 K)**.
+- **Patch every file the run reads, every timeslice:** `SST` + `TSK` in `wrfinput_d01`
+  *and* `wrfinput_d02`, **and all 13 hourly `SST` slices in `wrflowinp_d01/d02`.**
+  Because `SST_UPDATE = 1`, patching only `wrfinput` is not enough — the hourly
+  `wrflowinp` update would overwrite the fix at t+1. This is the easy trap.
+- **Verify the stability flips** before launching: station `T2 − TSK` went from **+4.5 °C
+  (stable)** to **−3.0 °C (unstable/coupled)** — the physical precondition for the 15 m/s
+  aloft to mix down.
+
+### Operational gotchas hit during this arc
+
+- **`wrf.exe` runs from `~/wrfrun`, not the per-cycle `~/cycles/<cycle>/run/` dir.** The
+  launcher stages inputs into `~/wrfrun` first. Patching files in the cycle run dir has
+  **zero effect** unless you also stage them into `~/wrfrun`. Worse: `~/wrfrun` can hold a
+  **stale namelist from a previous cycle** (found it still set to `start_day=15` when
+  testing a July 21 cycle). Always re-stage inputs **and** the correct `namelist.input`,
+  and back up the prior state first.
+- **wrfout variable list is stripped by `iofields`.** The uploaded `wrfout` frames have
+  no 3D `U`/`V`/`PH` — you cannot read a vertical wind profile from them. Surface
+  diagnostics `U10E`/`V10E`/`TKE_PBL` survive; full static/surface fields
+  (`XLAND`/`LU_INDEX`/`ZNT`/`SST`/`LAKE_DEPTH`) live in `wrfinput`/`geo_em`, not the
+  stripped output.
+- **`s3fs`/`aiobotocore` version mismatch** on the analysis host makes `fs.ls()` throw.
+  Sidestep by pulling frames with the **AWS CLI** to a temp dir and reading locally with
+  `netCDF4` — don't fight the async stack.
+- **Read physics from the source of truth.** The resolved physics for a `physics_suite`
+  run shows as `-1` in the *input* namelist but is baked into `namelist.output`
+  (uppercase keys) and into each `wrfout`'s NetCDF global attributes. Use those, not the
+  input namelist, to know what actually ran.
+
+### The productionized fix (the "right" version)
+
+The SST override is a mechanism test. The durable fix is to stop feeding HRRR's broken
+inland-lake SST altogether:
+
+1. **Turn on the CLM lake model** (`sf_lake_physics = 1`) with a **correct
+   `LAKE_DEPTH`** so the lake temperature evolves physically instead of being force-fed
+   garbage SST. (`LAKE_DEPTH = 0` at the station + lake model off is why the depth-
+   injection work — `inject_lakedepth.py`, `d02_lakedepth_optB_full.npy`,
+   `write_real_depth.py` — never took effect; it was never wired into the live namelist.)
+2. Or, if staying with `SST_UPDATE`, **clean the SST field at ingest** — mask HRRR's
+   fill/garbage over inland water and substitute a real lake-surface analysis or
+   climatology before building the metgrid intermediates.
+
+### Meta-lesson
+
+When a bias is **spatially localized** (one lake, one basin) rather than domain-wide,
+stop tuning global physics/vinterp knobs and **interrogate the surface state at that
+location** — land-use, mask, roughness, and especially water-surface temperature. And
+check the box's own history: two prior experiments (`mynn_nowind_out`,
+`baseline_myj_out`) already proved the PBL scheme wasn't it, which would have saved a
+2.5 h re-run had they been read first.
