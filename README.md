@@ -11,7 +11,63 @@ built from a **hybrid cloud-data pipeline**:
 WPS intermediates are assembled **directly from cloud data** — no `ungrib`, no local
 GRIB downloads — then fed to `metgrid` → `real.exe` → `wrf.exe`.
 
-## Result
+## Status (December 2026): input bugs fixed, earlier results superseded
+
+**Do not use the July 15 results or the over-lake wind conclusions below as evidence
+about WRF.** `wps_intermediate.py` had three bugs, so WRF never saw the real HRRR fields:
+
+| Bug | Effect | Fix |
+|---|---|---|
+| Each slab was transposed | WPS read scrambled values | Write the `(ny, nx)` array as is |
+| `DX`/`DY` written in meters; WPS expects km | The whole domain fell inside one HRRR cell, so start fields were nearly uniform | Divide by 1000 |
+| Wind flag inverted | HRRR winds were not rotated from its grid to WRF's, a 15° direction error here | Flag the winds as grid-relative |
+
+The old round-trip test missed all three. It now reads the file the way WPS does. With the
+fixes, the start-time `met_em` input matches standard `ungrib` output from the raw HRRR
+GRIB (RMS wind difference 0.0002 m/s).
+
+The bad input was confirmed in both July 15 runs and the July 21 18Z run. The other sweep
+runs used the same writer but have not been checked. The "falsified hypotheses" and the
+"forcing source" verdict in [HANDOFF.md](HANDOFF.md) and
+[LESSONS_LEARNED.md](LESSONS_LEARNED.md) were reached with this input and need retesting.
+
+### Results with corrected input
+
+Mean absolute error in hourly 10 m wind speed (m/s):
+
+| Case | Site | WRF 1 km | WRF 3 km | HRRR |
+|---|---|---|---|---|
+| July 21 18Z, 13 hours | Colchester Reef | 2.1 | 2.0 | 1.3 |
+| July 22 12Z, 14:00-23:00 UTC | Colchester Reef | 2.3 | 2.7 | 4.8 |
+| July 22 12Z, 14:00-23:00 UTC | Buoy 45178 | 1.3 | 2.3 | 4.3 |
+| July 22 12Z, 14:00-23:00 UTC | Buoy 45221 | 2.3 | 2.3 | 4.0 |
+
+![July 22 wind speed at three lake sites](wind_speed_2026-07-22_12Z.png)
+
+- **July 21:** the over-lake wind collapse is gone, but HRRR was already good and WRF did worse.
+- **July 22:** HRRR was far too weak and WRF was much closer. All WRF input came from the
+  HRRR 12Z forecast, so this is a forecast test. Direction did not improve.
+- Most of the July 22 gain is already there at 3 km. Whether it comes from the corrected
+  lake temperature or the rest of the WRF setup has not been separated.
+- The two runs differ in setup: July 21 used two-way nesting and the uncorrected satellite lake
+  temperature. July 22 used one-way nesting (`feedback = 0`) and the corrected lake.
+- This is two cases, and July 22 was picked because HRRR did badly.
+- Buoy winds are scaled from 1 m to 10 m by 1.27 and reef winds from 35 m by 0.896, assuming a log profile.
+
+### Before you run or score anything
+
+- **Lake temperature.** The MUR satellite field was 4-7 °C too cold on Lake Champlain in July
+  2026, and its -1.8 °C land fill leaks into shoreline cells. The July 22 run filled land from the
+  nearest water and added 5.7 °C to match four lake sensors. That code is not in this repo yet.
+- **Station time.** The FEMC Colchester Reef file is in local clock time, not UTC: add 4 hours in
+  summer. Scores in HANDOFF.md read it as UTC, so they are wrong.
+- **Station direction.** The 2026 reef directions look about 20° off. Use buoys 45178 and 45221.
+- **Run time.** A 12-hour, two-domain forecast takes about 3.9 hours on a `c7i.4xlarge`.
+
+Corrected output is under `s3://esip-openclaw/champlain-wrf/`, in `v4_fixed_forcing/` (July 21)
+and `v5_lake_fix/` (July 22).
+
+## Original result (July 15, made with the faulty input)
 
 ✅ A clean, numerically stable **12-hour forecast** (`wrf: SUCCESS COMPLETE WRF`), 13
 hourly `wrfout` frames, genuine lateral boundary conditions, zero CFL warnings.
@@ -29,7 +85,7 @@ hourly `wrfout` frames, genuine lateral boundary conditions, zero CFL warnings.
 (0–8 m/s), terrain-following gradients over the Adirondacks and Green Mountains, no
 numerical artifacts.
 
-## v2 — 1 km nest with high-resolution NASADEM terrain ✅
+## v2 — 1 km nest with high-resolution NASADEM terrain (terrain is valid, winds used the faulty input)
 
 The original run (above) was 3 km single-domain. **v2 activates the 1 km nest (`d02`,
 `max_dom = 2`) and replaces the default GMTED2010 (~900 m) terrain with high-resolution
@@ -108,7 +164,7 @@ WRF `4.7.1`, built via **Spack** (MPICH) on an x86_64 EC2 box.
 | `build_atmos_intermediate.py` | Build a WPS atmosphere intermediate `DYN:<valid>` from the dynamical.org HRRR pressure-level Zarr. Args: `OUTPATH [LEAD_HOURS]`. |
 | `build_soil_intermediate.py` | Build a WPS soil intermediate `SOIL:<valid>` from HRRR `wrfprs` GRIB2 via byte-range. |
 | `wps_intermediate.py` | Minimal WPS intermediate binary-format writer (IPROJ=3 Lambert). |
-| `test_wps_roundtrip.py` | Round-trip test for the WPS intermediate writer. |
+| `test_wps_roundtrip.py` | Test that reads the writer's output the way WPS does. |
 | `inspect_dyn_hrrr.py`, `inspect_prs_group.py` | dynamical.org dataset inspection helpers. |
 | `plot_terrain_compare.py`, `plot_champlain.py` | Terrain comparison + forecast-frame plotting. |
 | `build_nasadem_geog.py` | **v2:** build a seamless WPS geogrid topo dataset from NASADEM via Planetary Computer + `odc-stac` (single-grid mosaic, block-average). |
