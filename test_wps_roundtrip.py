@@ -70,10 +70,24 @@ def main():
     assert rnx == nx and rny == ny, (rnx, rny)
     assert iproj == 3, iproj
 
-    # Record 5: slab, stored x-fastest over (nx,ny) => reshape (nx,ny) then .T
+    # Record 3: projection. metgrid reads DX/DY in km and multiplies by 1000.
+    p = recs[2]
+    startloc = p[:8].decode().strip()
+    startlat, startlon, dx_km, dy_km, xlonc, tl1, tl2, r_km = struct.unpack(BE + "8f", p[8:])
+    assert startloc == "SWCORNER", startloc
+    assert (startlat, startlon) == (42.0, -75.5), (startlat, startlon)
+    assert (dx_km, dy_km) == (3.0, 3.0), f"DX/DY must be km, got {(dx_km, dy_km)}"
+    assert np.allclose((xlonc, tl1, tl2, r_km), (-73.4, 33.0, 45.0, 6371.229))
+
+    # Record 4: WPS reads this as is_wind_grid_rel. HRRR winds are grid-relative.
+    (grid_rel,) = struct.unpack(BE + "i", recs[3])
+    assert grid_rel == 1, "HRRR winds must be flagged grid-relative"
+
+    # Record 5: read it the way WPS does, into a Fortran-ordered slab(nx,ny).
+    # Do not mirror the writer's own reshaping here, or an ordering bug cancels out.
     arr = np.frombuffer(recs[4], dtype=">f4").astype(np.float32)
     assert arr.size == nx * ny, arr.size
-    back = arr.reshape(nx, ny).T  # undo the .T done in writer
+    back = arr.reshape((nx, ny), order="F").T  # slab(i,j) -> [j,i]
     assert np.allclose(back, slab), f"slab mismatch\n{back}\nvs\n{slab}"
 
     print("ROUND-TRIP OK: metadata + slab survived.")

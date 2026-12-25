@@ -12,13 +12,13 @@ Intermediate Format"): Fortran-sequential, BIG-ENDIAN records. For each 2D slab:
   Record 3: STARTLOC (char*8), STARTLAT (float), STARTLON (float),
       DELTALAT/DELTALON or DX/DY (floats), XLONC (float),
       TRUELAT1/TRUELAT2 (floats), EARTH_RADIUS (float)   [layout depends on IPROJ]
-  Record 4: IS_WIND_EARTH_REL (logical)
+  Record 4: IS_WIND_GRID_REL (logical)
   Record 5: SLAB (real*4 array, NX*NY)
 
 Each Fortran-sequential record is framed by 4-byte big-endian length markers
 before and after the payload.
 
-This writer targets IPROJ=1 (Lambert conformal), matching HRRR's grid.
+This writer targets IPROJ=3 (Lambert conformal), matching HRRR's grid.
 """
 import struct
 import numpy as np
@@ -55,7 +55,7 @@ class WPSIntermediateWriter:
         desc: str,
         xlvl: float,       # level in Pa (pressure) or 200100 for surface/soil
         slab: np.ndarray,  # (ny, nx) float32, C-order; we write Fortran-appropriate
-        # projection (Lambert conformal, IPROJ=1):
+        # projection (Lambert conformal, IPROJ=3):
         startlat: float,
         startlon: float,
         dx_m: float,       # grid spacing in meters
@@ -93,19 +93,19 @@ class WPSIntermediateWriter:
         p += self._fstr(startloc, 8)
         p += struct.pack(BE + "f", startlat)
         p += struct.pack(BE + "f", startlon)
-        p += struct.pack(BE + "f", dx_m)
-        p += struct.pack(BE + "f", dy_m)
+        # WPS wants DX/DY in KILOMETERS here; metgrid multiplies them by 1000.
+        p += struct.pack(BE + "f", dx_m / 1000.0)
+        p += struct.pack(BE + "f", dy_m / 1000.0)
         p += struct.pack(BE + "f", xlonc)
         p += struct.pack(BE + "f", truelat1)
         p += struct.pack(BE + "f", truelat2)
         p += struct.pack(BE + "f", earth_radius_km)
         self._rec(p)
 
-        # Record 4: wind rotation flag
-        self._rec(struct.pack(BE + "i", 1 if is_wind_earth_rel else 0))
+        # Record 4: WPS reads this logical as is_wind_grid_rel, the opposite sense.
+        self._rec(struct.pack(BE + "i", 0 if is_wind_earth_rel else 1))
 
-        # Record 5: the slab. WPS reads slab(i,j) with i=x fastest (Fortran col-major
-        # over (nx,ny)). Our numpy slab is (ny,nx) C-order. Writing slab.T in C-order
-        # yields x-fastest ordering that matches Fortran (nx,ny) col-major.
-        data = np.ascontiguousarray(slab.T.astype(">f4"))
+        # Record 5: the slab. WPS reads slab(nx,ny) in Fortran order, so x must vary
+        # fastest. A C-order (ny,nx) array already has x fastest: do NOT transpose.
+        data = np.ascontiguousarray(slab, dtype=">f4")
         self._rec(data.tobytes())
