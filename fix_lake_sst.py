@@ -4,8 +4,9 @@
 1. Shoreline fix. The SST files hold 271.35 K (-1.8 C) wherever the MUR satellite
    product has land, and metgrid blends that into near-shore water. Land and fill
    cells take the value of the nearest valid water cell instead.
-2. Lake offset. Add OFFSET K to the target lake only. The offset is specific to a date
-   and must come from water temperature sensors. It has no default for that reason.
+2. Lake offset. Add one number to the target lake only, to remove the satellite's bias.
+   lake_sensors.py works it out from the Lake Champlain sensors, using the 24 hours
+   before the run starts. --offset sets it by hand instead.
 3. Valid times. Write one file per hour, all holding the same corrected field, so
    the lake stays constant through the run when sst_update = 1.
 
@@ -14,8 +15,7 @@ The masks file must be on the same grid as the SST file. It holds two boolean
 make_lake_masks.py builds it.
 
 Example, the July 22 2026 run:
-    python fix_lake_sst.py SST:2026-07-22_12 sst/ --offset 5.7 \\
-        --start 2026-07-22_12 --hours 12
+    python fix_lake_sst.py SST:2026-07-22_12 sst/ --start 2026-07-22_12 --hours 12
 """
 import argparse
 import struct
@@ -23,6 +23,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
+
+from lake_sensors import offset_from_sensors
 
 FILL = np.float32(271.35)  # land fill in the SST files, K
 FREEZING = 273.15
@@ -62,6 +64,19 @@ def read_sst(path):
     return records, np.frombuffer(records[4], ">f4").astype("f4").reshape(ny, nx)
 
 
+def grid_coordinates(records, shape):
+    """Return the 1-D (lat, lon) of a regular latitude-longitude SST file."""
+    (iproj,) = struct.unpack(">i", records[1][152:156])
+    if iproj != 0:
+        raise ValueError(f"expected a latitude-longitude grid (IPROJ 0), found IPROJ {iproj}")
+    lat0, lon0, dlat, dlon = struct.unpack(">4f", records[2][8:24])
+    return lat0 + dlat * np.arange(shape[0]), lon0 + dlon * np.arange(shape[1])
+
+
+def valid_water(sst, land):
+    return ~(land | (sst == FILL)) & np.isfinite(sst)
+
+
 def fill_nearest(a, valid):
     """Fill invalid cells from the nearest valid cell, measured in grid cells."""
     if not valid.any():
@@ -88,8 +103,7 @@ def correct_sst(sst, land, lake, offset):
         raise ValueError(f"grids differ: SST {sst.shape}, land {land.shape}, lake {lake.shape}")
     if not lake.any():
         raise ValueError("the lake mask is empty")
-    valid = ~(land | (sst == FILL)) & np.isfinite(sst)
-    out = fill_nearest(sst, valid)
+    out = fill_nearest(sst, valid_water(sst, land))
     out[lake] += offset
     if not out.min() > FREEZING:
         raise ValueError(f"coldest corrected cell is {out.min() - FREEZING:.2f} C")
@@ -100,7 +114,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("infile", help="WPS intermediate file with one SST field")
     p.add_argument("outdir", type=Path, help="folder for the corrected SST:<time> files")
-    p.add_argument("--offset", type=float, required=True, help="K to add to the lake (0 for the shoreline fix only)")
+    p.add_argument("--offset", type=float,
+                   help="K to add to the lake, instead of using the sensors (0 for the shoreline fix only)")
     p.add_argument("--start", required=True, help="first valid time, YYYY-MM-DD_HH")
     p.add_argument("--hours", type=int, default=12, help="forecast length; writes hours + 1 files")
     p.add_argument("--masks", default=DEFAULT_MASKS, help="masks .npz (default: %(default)s)")
@@ -111,7 +126,13 @@ def main():
     records, sst = read_sst(args.infile)
     with np.load(args.masks) as masks:
         land, lake = masks["land"], masks[args.lake]
-    out = correct_sst(sst, land, lake, args.offset)
+    offset = args.offset
+    if offset is None:
+        if args.lake != "champlain":
+            p.error("the sensors are for Lake Champlain; set --offset for another lake")
+        lat, lon = grid_coordinates(records, sst.shape)
+        offset = offset_from_sensors(sst, lake & valid_water(sst, land), lat, lon, start)
+    out = correct_sst(sst, land, lake, offset)
     records[4] = out.astype(">f4").tobytes()
 
     args.outdir.mkdir(parents=True, exist_ok=True)

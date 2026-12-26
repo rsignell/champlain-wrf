@@ -1,14 +1,17 @@
 #!/usr/bin/env python
-"""Test the lake temperature correction on a small made-up SST file."""
+"""Test the lake temperature correction on small made-up data. Needs no network."""
+import json
 import struct
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
 
-from fix_lake_sst import FILL, correct_sst, fill_nearest, read_sst, write_records
+from fix_lake_sst import FILL, correct_sst, fill_nearest, grid_coordinates, read_sst, write_records
+from lake_sensors import nearest_cell_value, offset_from_sensors, parse_ndbc, parse_usgs, sensor_mean
 
 HERE = Path(__file__).parent
 
@@ -86,9 +89,81 @@ def test_shipped_masks():
     assert land.sum() == 349520 and lake.sum() == 5220
 
 
+START = datetime(2026, 7, 22, 12)
+
+
+def hourly(value, first=-24, last=0):
+    return [(START + timedelta(hours=h), value) for h in range(first, last + 1)]
+
+
+def test_parsers():
+    usgs = {"features": [
+        {"properties": {"time": "2026-07-22T07:00:00-04:00", "value": "21.7", "unit_of_measure": "degC"}},
+        {"properties": {"time": "2026-07-22T11:15:00+00:00", "value": None, "unit_of_measure": "degC"}}]}
+    assert parse_usgs(json.dumps(usgs)) == [(datetime(2026, 7, 22, 11), 21.7)]
+    # Monthly and realtime files have different columns and missing values.
+    monthly = (b"#YY  MM DD hh mm ATMP  WTMP  DEWP\n#yr  mo dy hr mn degC  degC  degC\n"
+               b"2026 07 01 00 20 21.4  20.5 999.0\n")
+    realtime = (b"#YY  MM DD hh mm DEWP ATMP  WTMP\n#yr  mo dy hr mn degC degC  degC\n"
+                b"2026 12 26 14 00 -3.1  3.3   9.0\n2026 12 26 13 50   MM  3.2    MM\n")
+    assert parse_ndbc(monthly) == [(datetime(2026, 7, 1, 0, 20), 20.5)]
+    assert parse_ndbc(realtime) == [(datetime(2026, 12, 26, 14), 9.0)]
+
+
+def test_sensor_mean_uses_only_the_window():
+    begin = START - timedelta(hours=24)
+    readings = hourly(20.0) + hourly(30.0, 1, 12) + hourly(10.0, -40, -25) + [(START, 999.0)]
+    assert sensor_mean(readings, begin, START) == 20.0
+    try:
+        sensor_mean(hourly(20.0, -5, 0), begin, START)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a sensor with 6 hours of readings must be refused")
+
+
+def test_offset_from_sensors():
+    lat, lon = 44 + 0.01 * np.arange(30), -73.5 + 0.01 * np.arange(20)
+    sst = np.full((30, 20), 285.15, "f4")
+    sst[:, 10:] = 288.15  # 15 C water; 12 C cells are not in the lake
+    cells = np.zeros(sst.shape, bool)
+    cells[:, 10:] = True
+    # On a non-lake cell, so it must be compared with the lake cell beside it.
+    assert abs(nearest_cell_value(sst, cells, lat, lon, 44.1, -73.41) - 15) < 1e-4
+    sensors = [("X", name, name, 44.1, -73.39) for name in "abcd"]
+    temps = {"a": 19.0, "b": 20.0, "c": 24.0}
+
+    def fetch(station, begin, end):
+        if station not in temps:
+            raise OSError("HTTP Error 404")
+        return hourly(temps[station])
+
+    offset = offset_from_sensors(sst, cells, lat, lon, START, sensors, {"X": fetch})
+    assert abs(offset - 6.0) < 1e-4, offset
+    del temps["c"]
+    try:
+        offset_from_sensors(sst, cells, lat, lon, START, sensors, {"X": fetch})
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("two sensors must not be enough")
+
+
+def test_grid_coordinates():
+    with tempfile.TemporaryDirectory() as tmp:
+        write_sst(Path(tmp) / "in", make_case()[0])
+        records, sst = read_sst(Path(tmp) / "in")
+    lat, lon = grid_coordinates(records, sst.shape)
+    assert np.allclose(lat[[0, -1]], (41.38, 41.43)) and np.allclose(lon[[0, -1]], (-76.74, -76.65))
+
+
 if __name__ == "__main__":
     test_nearest_matches_brute_force()
     test_correction()
     test_command_writes_held_field()
     test_shipped_masks()
+    test_parsers()
+    test_sensor_mean_uses_only_the_window()
+    test_offset_from_sensors()
+    test_grid_coordinates()
     print("LAKE SST OK")
