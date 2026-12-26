@@ -58,7 +58,8 @@ Mean absolute error in hourly 10 m wind speed (m/s):
 
 - **Lake temperature.** The MUR satellite field was 4-7 °C too cold on Lake Champlain in July
   2026, and its -1.8 °C land fill leaks into shoreline cells. The July 22 run filled land from the
-  nearest water and added 5.7 °C to match four lake sensors. That code is not in this repo yet.
+  nearest water and added 5.7 °C to match four lake sensors.
+  See [Correcting the lake temperature](#correcting-the-lake-temperature).
 - **Station time.** The FEMC Colchester Reef file is in local clock time, not UTC: add 4 hours in
   summer. Scores in HANDOFF.md read it as UTC, so they are wrong.
 - **Station direction.** The 2026 reef directions look about 20° off. Use buoys 45178 and 45221.
@@ -66,6 +67,39 @@ Mean absolute error in hourly 10 m wind speed (m/s):
 
 Corrected output is under `s3://esip-openclaw/champlain-wrf/`, in `v4_fixed_forcing/` (July 21)
 and `v5_lake_fix/` (July 22).
+
+## Correcting the lake temperature
+
+`fix_lake_sst.py` corrects a WPS `SST:<time>` file before `metgrid` reads it. It fills land
+from the nearest water, adds an offset to Lake Champlain only, and writes the same field for
+every hour of the run. For July 22:
+
+```bash
+python fix_lake_sst.py SST:2026-07-22_12 sst/ --offset 5.7 --start 2026-07-22_12 --hours 12
+```
+
+Link the output files into the `metgrid` folder and add `'SST'` to `fg_name` in
+`namelist.wps`. In `namelist.input`, set `sst_update = 1`,
+`auxinput4_inname = "wrflowinp_d<domain>"` and `auxinput4_interval_m = 60, 60`. The
+namelists in this repo are from July 15 and do not have these settings.
+
+- **Find the offset again for each run.** 5.7 °C fits July 22, 2026 only. It is the mean gap
+  between four sensors and the satellite:
+
+  | Sensor | Measured (°C) | Satellite (°C) | Gap |
+  |---|---|---|---|
+  | USGS 04295000, Rouses Point | 21.28 | 14.47 | 6.81 |
+  | USGS 04294500, Burlington | 22.03 | 15.29 | 6.75 |
+  | NDBC 45221 | 19.90 | 14.87 | 5.03 |
+  | NDBC 45178 | 19.50 | 15.18 | 4.32 |
+
+- **It used readings from the forecast period** (July 22 12Z to July 23 00Z). Readings from the
+  24 hours before the start also give 5.7 °C with the July 22 satellite field. With the July 21
+  field, the one a live forecast might have, they give 4.9 °C, and the corrected lake
+  is within 0.11 °C of the one used.
+- **One offset does not fit the whole lake.** The four sites are still off by 1.1 °C (RMS)
+  afterwards. No sensor checks the southern lake.
+- **The code that builds the `SST:<time>` files from MUR is not in this repo.**
 
 ## Original result (July 15, made with the faulty input)
 
@@ -165,6 +199,10 @@ WRF `4.7.1`, built via **Spack** (MPICH) on an x86_64 EC2 box.
 | `build_soil_intermediate.py` | Build a WPS soil intermediate `SOIL:<valid>` from HRRR `wrfprs` GRIB2 via byte-range. |
 | `wps_intermediate.py` | Minimal WPS intermediate binary-format writer (IPROJ=3 Lambert). |
 | `test_wps_roundtrip.py` | Test that reads the writer's output the way WPS does. |
+| `fix_lake_sst.py` | Correct the lake temperature in a WPS `SST:<time>` file: shoreline fix, lake offset, held for the whole run. |
+| `champlain_sst_masks.npz` | Land and Lake Champlain masks used by `fix_lake_sst.py`. |
+| `make_lake_masks.py` | Rebuild the masks if the SST grid or WRF domains change. |
+| `test_fix_lake_sst.py` | Test for the lake temperature correction. |
 | `inspect_dyn_hrrr.py`, `inspect_prs_group.py` | dynamical.org dataset inspection helpers. |
 | `plot_terrain_compare.py`, `plot_champlain.py` | Terrain comparison + forecast-frame plotting. |
 | `build_nasadem_geog.py` | **v2:** build a seamless WPS geogrid topo dataset from NASADEM via Planetary Computer + `odc-stac` (single-grid mosaic, block-average). |
